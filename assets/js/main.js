@@ -161,12 +161,19 @@
     themeToggle.setAttribute("aria-label", "Cambiar a modo día");
   }
 
+  document.querySelectorAll("[data-plan]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var tipoEl = document.getElementById("tipo");
+      if (tipoEl) tipoEl.value = btn.getAttribute("data-plan");
+    });
+  });
+
   var form = document.getElementById("memberForm");
   var success = document.getElementById("formSuccess");
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var honeyEl = document.getElementById("empresa");
+      var honeyEl = document.getElementById("hp_website");
       var elapsed = Date.now() - formLoadedAt;
       if ((honeyEl && honeyEl.value.trim() !== "") || elapsed < 2500) {
         if (success) success.classList.remove("is-visible");
@@ -176,11 +183,16 @@
       var nombreEl = document.getElementById("nombre");
       var emailEl = document.getElementById("email");
       var ciudadEl = document.getElementById("ciudad");
+      var tipoEl = document.getElementById("tipo");
+      var empresaEl = document.getElementById("empresaOrg");
       var nombre = nombreEl ? nombreEl.value.trim() : "";
       var email = emailEl ? emailEl.value.trim() : "";
       var ciudad = ciudadEl ? ciudadEl.value : "";
-      var subject = "Solicitud de afiliación - " + nombre;
-      var body = "Nombre: " + nombre + "\nCorreo: " + email + "\nCiudad: " + ciudad;
+      var tipo = tipoEl ? tipoEl.value : "";
+      var empresa = empresaEl ? empresaEl.value.trim() : "";
+      var subject = "Solicitud de membresía" + (tipo ? " - " + tipo : "") + " - " + nombre;
+      var body = "Nombre: " + nombre + "\nCorreo: " + email + "\nCiudad: " + ciudad +
+        "\nMembresía: " + tipo + "\nEmpresa: " + empresa;
       window.location.href = "mailto:info@asoblockchainbolivia.org" +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body);
