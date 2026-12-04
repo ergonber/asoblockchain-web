@@ -1,4 +1,5 @@
 (function () {
+  var formLoadedAt = Date.now();
   var header = document.getElementById("siteHeader");
   var toggle = document.getElementById("navToggle");
   var links = document.getElementById("navLinks");
@@ -165,6 +166,13 @@
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      var honeyEl = document.getElementById("empresa");
+      var elapsed = Date.now() - formLoadedAt;
+      if ((honeyEl && honeyEl.value.trim() !== "") || elapsed < 2500) {
+        if (success) success.classList.remove("is-visible");
+        form.reset();
+        return;
+      }
       var nombreEl = document.getElementById("nombre");
       var emailEl = document.getElementById("email");
       var ciudadEl = document.getElementById("ciudad");
