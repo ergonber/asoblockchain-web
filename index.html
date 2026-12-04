@@ -6,9 +6,8 @@
   <title>Asoblockchain Bolivia — Ecosistema Blockchain de Bolivia</title>
   <meta name="description" content="Asoblockchain Bolivia impulsa el desarrollo, la adopción y la comunidad blockchain en Cochabamba, La Paz y Santa Cruz.">
   <link rel="icon" href="assets/img/logo/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
@@ -25,13 +24,23 @@
             <li><a href="#nosotros">Nosotros</a></li>
             <li><a href="#proyectos">Proyectos</a></li>
             <li><a href="#eventos">Eventos</a></li>
-            <li><a href="#eventos">Galería</a></li>
             <li><a href="#membresia">Membresía</a></li>
           </ul>
-          <div class="lang-switch" aria-label="Idioma">
-            <button type="button" class="is-active" data-lang="es">ES</button>
-            <button type="button" data-lang="en">EN</button>
+          <div class="lang-menu" id="langMenu">
+            <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="Seleccionar idioma">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+              <span id="langLabel">ES</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="lang-list" id="langList">
+              <li><button type="button" data-lang="es" class="is-active">Español</button></li>
+              <li><button type="button" data-lang="en">English</button></li>
+            </ul>
           </div>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar modo día o noche" title="Modo día / noche">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
           <a class="btn btn--orange nav-cta" href="#membresia">Únete</a>
           <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
             <span></span><span></span><span></span>
@@ -293,11 +302,11 @@
             <p>Completa tus datos y nos pondremos en contacto contigo.</p>
             <div class="field">
               <label for="nombre">Nombre completo</label>
-              <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+              <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" maxlength="80" autocomplete="name" required>
             </div>
             <div class="field">
               <label for="email">Correo electrónico</label>
-              <input id="email" name="email" type="email" placeholder="tucorreo@ejemplo.com" required>
+              <input id="email" name="email" type="email" placeholder="tucorreo@ejemplo.com" maxlength="120" autocomplete="email" required>
             </div>
             <div class="field">
               <label for="ciudad">Ciudad</label>
@@ -310,7 +319,7 @@
             </div>
             <button class="btn btn--orange" type="submit">Quiero ser miembro</button>
             <p class="form-note">También puedes escribirnos a info@asoblockchainbolivia.org</p>
-            <div class="form-success" id="formSuccess">Gracias. Recibimos tu solicitud y te contactaremos pronto.</div>
+            <div class="form-success" id="formSuccess">Se abrirá tu cliente de correo para enviar la solicitud a info@asoblockchainbolivia.org.</div>
           </form>
         </div>
       </div>
@@ -337,8 +346,8 @@
         <div class="footer-col">
           <h4>Ciudades</h4>
           <ul>
-            <li><a href="#inicio">Cochabamba</a></li>
             <li><a href="#inicio">La Paz</a></li>
+            <li><a href="#inicio">Cochabamba</a></li>
             <li><a href="#inicio">Santa Cruz</a></li>
           </ul>
         </div>
@@ -355,7 +364,7 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              <span>Cochabamba · La Paz · Santa Cruz</span>
+              <span>La Paz · Cochabamba · Santa Cruz</span>
             </li>
           </ul>
         </div>

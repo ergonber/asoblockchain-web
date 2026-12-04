@@ -107,20 +107,75 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+  var langMenu = document.getElementById("langMenu");
+  var langToggle = document.getElementById("langToggle");
+  var langLabel = document.getElementById("langLabel");
+  var langButtons = document.querySelectorAll("#langList button");
+
+  if (langMenu && langToggle) {
+    langToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = langMenu.classList.toggle("is-open");
+      langToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function () {
+      langMenu.classList.remove("is-open");
+      langToggle.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  langButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      document.querySelectorAll(".lang-switch button").forEach(function (b) {
-        b.classList.remove("is-active");
-      });
+      langButtons.forEach(function (b) { b.classList.remove("is-active"); });
       btn.classList.add("is-active");
+      if (langLabel) langLabel.textContent = btn.getAttribute("data-lang").toUpperCase();
+      if (langMenu) {
+        langMenu.classList.remove("is-open");
+        if (langToggle) langToggle.setAttribute("aria-expanded", "false");
+      }
     });
   });
+
+  var themeToggle = document.getElementById("themeToggle");
+  function applyTheme(theme) {
+    if (theme === "night") {
+      document.documentElement.setAttribute("data-theme", "night");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-label", theme === "night" ? "Cambiar a modo día" : "Cambiar a modo noche");
+    }
+  }
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var isNight = document.documentElement.getAttribute("data-theme") === "night";
+      var next = isNight ? "day" : "night";
+      applyTheme(next);
+      try { localStorage.setItem("aso-theme", next); } catch (e) {}
+    });
+  }
+  var initialTheme = document.documentElement.getAttribute("data-theme");
+  if (themeToggle && initialTheme === "night") {
+    themeToggle.setAttribute("aria-label", "Cambiar a modo día");
+  }
 
   var form = document.getElementById("memberForm");
   var success = document.getElementById("formSuccess");
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      var nombreEl = document.getElementById("nombre");
+      var emailEl = document.getElementById("email");
+      var ciudadEl = document.getElementById("ciudad");
+      var nombre = nombreEl ? nombreEl.value.trim() : "";
+      var email = emailEl ? emailEl.value.trim() : "";
+      var ciudad = ciudadEl ? ciudadEl.value : "";
+      var subject = "Solicitud de afiliación - " + nombre;
+      var body = "Nombre: " + nombre + "\nCorreo: " + email + "\nCiudad: " + ciudad;
+      window.location.href = "mailto:info@asoblockchainbolivia.org" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
       if (success) success.classList.add("is-visible");
       form.reset();
     });
