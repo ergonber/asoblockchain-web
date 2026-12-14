@@ -184,16 +184,22 @@
       var emailEl = document.getElementById("email");
       var ciudadEl = document.getElementById("ciudad");
       var tipoEl = document.getElementById("tipo");
-      var empresaEl = document.getElementById("empresaOrg");
+      var mensajeEl = document.getElementById("mensaje");
+      var codigoEl = document.getElementById("aceptaCodigo");
+      var privEl = document.getElementById("aceptaPrivacidad");
       var nombre = nombreEl ? nombreEl.value.trim() : "";
       var email = emailEl ? emailEl.value.trim() : "";
       var ciudad = ciudadEl ? ciudadEl.value : "";
       var tipo = tipoEl ? tipoEl.value : "";
-      var empresa = empresaEl ? empresaEl.value.trim() : "";
+      var mensaje = mensajeEl ? mensajeEl.value.trim() : "";
+      var aceptaCodigo = codigoEl && codigoEl.checked ? "Sí" : "No";
+      var aceptaPrivacidad = privEl && privEl.checked ? "Sí" : "No";
       var subject = "Solicitud de membresía" + (tipo ? " - " + tipo : "") + " - " + nombre;
-      var body = "Nombre: " + nombre + "\nCorreo: " + email + "\nCiudad: " + ciudad +
-        "\nMembresía: " + tipo + "\nEmpresa: " + empresa;
-      window.location.href = "mailto:info@asoblockchainbolivia.org" +
+      var body = "Nombre o razón social: " + nombre + "\nCorreo: " + email + "\nCiudad: " + ciudad +
+        "\nPlan: " + tipo + "\nMensaje: " + mensaje +
+        "\nAcepta código de conducta: " + aceptaCodigo +
+        "\nAcepta política de privacidad: " + aceptaPrivacidad;
+      window.location.href = "mailto:contacto@asoblockchain.bo" +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body);
       if (success) success.classList.add("is-visible");
